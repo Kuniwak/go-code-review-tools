@@ -1,0 +1,18 @@
+astchecker	型解決なしで nil フォールバック的なパターンを検出する go/ast 検査ヘルパを提供する
+astutil	特定の解析に紐づかない汎用の go/ast ヘルパを提供する
+cli	プロセスの入出力を抽象化し、テスト用のスタブとスパイを提供する
+dump	diff hunk を行単位に解析し、コメントが指す行を特定する
+github	PR のインラインレビューコメントを取得する GitHub API クライアントを提供する
+gitsrc	git range が触れた前後の Go ソースを収集する。git アクセスは GitRunner 継ぎ目越しに行う
+hint	差分に限定した意味単位を Go ソースから抽出し、TSV またはレビュープロンプトとして出力する。レビュー自体は行わない
+review	gitsrc での変更収集と hint での出力生成を束ねる、フロントエンド非依存の入口
+slograw	平文のログ行を io.Writer に書き出す最小の slog.Handler を提供する
+slogtest	テスト・ファジング中のログレコードを保持する slog.Handler を提供する
+tools	全 CLI に共通するフラグの宣言・検証を提供する
+tools/gcrhdiff	git range の Go AST レベルのシンボル差分を表示します。（デバッグ用）
+tools/gcrhdiff/cmd	gcrhdiff の CLI 層（オプション解析と実行）
+tools/gcrhdump	過去の PR インラインレビューコメントを TSV としてダンプします。
+tools/gcrhdump/cmd	gcrhdump の CLI 層（オプション解析と実行）
+tools/gcrhhint	git range が変更した Go シンボルについて、レビュー観点の指摘候補を出力します。
+tools/gcrhhint/cmd	gcrhhint の CLI 層（オプション解析と実行）
+version	ビルド時に埋め込まれるバージョン文字列を保持する

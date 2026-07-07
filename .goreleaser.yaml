@@ -1,0 +1,50 @@
+version: 2
+
+builds:
+  - id: gcrhdump
+    binary: gcrhdump
+    main: ./tools/gcrhdump/main.go
+    <<: &build_common
+      env:
+        - CGO_ENABLED=0
+      # -trimpath: 配布バイナリにビルドマシンの絶対パスを埋め込まない
+      flags:
+        - -trimpath
+      ldflags:
+        - -s -w -X github.com/coincheckjp/go-cli-review-tools/version.Version={{.Version}}
+      # 埋め込みタイムスタンプをコミット時刻に固定して再現性を高める
+      mod_timestamp: "{{ .CommitTimestamp }}"
+      goos:
+        - linux
+        - windows
+        - darwin
+      goarch:
+        - amd64
+        - arm64
+
+  - id: gcrhhint
+    binary: gcrhhint
+    main: ./tools/gcrhhint/main.go
+    <<: *build_common
+
+  - id: gcrhdiff
+    binary: gcrhdiff
+    main: ./tools/gcrhdiff/main.go
+    <<: *build_common
+
+  - id: gcrhrules
+    binary: gcrhrules
+    main: ./tools/gcrhrules/main.go
+    <<: *build_common
+
+archives:
+  - formats: ["tar.gz"]
+    format_overrides:
+      - goos: windows
+        formats: ["zip"]
+
+checksum:
+  name_template: "checksums.txt"
+
+release:
+  prerelease: auto
